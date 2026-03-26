@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Fun99 - Premium Gaming Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #0f0f1a 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid #ff3366;
+            padding: 1rem 2rem;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #ff3366, #ffaa33);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #ff3366;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #ff3366, #ff884d);
+            border: none;
+            padding: 0.5rem 1.4rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #ff3366;
+            padding: 0.5rem 1.4rem;
+            border-radius: 40px;
+            color: #ff3366;
+            cursor: pointer;
+        }
+
+        .user-greeting {
+            background: rgba(255, 51, 102, 0.2);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            text-align: center;
+            background: radial-gradient(circle at 30% 40%, #1a1a2e, #0a0a0f);
+        }
+
+        .bonus-card {
+            background: rgba(255, 51, 102, 0.15);
+            border: 1px solid #ff3366;
+            border-radius: 60px;
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-family: 'Orbitron', monospace;
+            margin: 1rem 0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #ff3366, #ff884d);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-family: 'Orbitron', monospace;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #fff, #ffaa88);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .game-card {
+            background: #111117;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 51, 102, 0.2);
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff3366;
+        }
+
+        .game-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .wallet-card {
+            background: linear-gradient(135deg, #1e1e2e, #13131f);
+            border-radius: 30px;
+            padding: 2rem;
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .balance {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ffaa33;
+            margin: 1rem 0;
+        }
+
+        .btn-wallet {
+            background: #2ecc71;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            color: white;
+            margin: 0.5rem;
+            cursor: pointer;
+        }
+
+        .btn-withdraw {
+            background: #e67e22;
+        }
+
+        .transaction-list {
+            background: #111117;
+            border-radius: 20px;
+            padding: 1rem;
+            margin-top: 2rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .tx-item {
+            padding: 0.8rem;
+            border-bottom: 1px solid #2a2a35;
+        }
+
+        .status-pending {
+            color: #f39c12;
+        }
+
+        .status-approved {
+            color: #2ecc71;
+        }
+
+        .status-rejected {
+            color: #e74c3c;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+
+        .modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2a, #111117);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid #ff3366;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            background: #2a2a35;
+            border: 1px solid #3a3a45;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1f1f2e;
+            backdrop-filter: blur(12px);
+            padding: 1rem 1.8rem;
+            border-radius: 60px;
+            border-left: 5px solid #ff3366;
+            z-index: 2100;
+            transform: translateX(400px);
+            transition: 0.3s;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255, 51, 102, 0.2);
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1>FUN99<span style="font-size: 0.8rem;">.play</span></h1>
+        </div>
+        <ul class="nav-links">
+            <li><a onclick="scrollToSection('home')">Home</a></li>
+            <li><a onclick="scrollToSection('games')">Games</a></li>
+            <li><a onclick="scrollToSection('wallet')">Wallet</a></li>
+        </ul>
+        <div class="user-area" id="userArea">
+            <button class="btn-login" onclick="openAuthModal()"><i class="fas fa-user-plus"></i> Join / Login</button>
+        </div>
+    </div>
+</nav>
+
+<section id="home" class="hero">
+    <div class="bonus-card">
+        <span>🎁 WELCOME BONUS</span><br>
+        <span id="bonusAmount">₹50,000</span>
+    </div>
+    <h2>PLAY. WIN. REPEAT.</h2>
+    <p style="margin: 1rem auto; max-width: 600px;">India's most electrifying gaming destination with instant withdrawals and 24/7 support!</p>
+    <button class="btn-primary" onclick="claimBonus()"><i class="fas fa-gift"></i> CLAIM WELCOME BONUS</button>
+</section>
+
+<section id="games" class="section">
+    <h2 class="section-title">🔥 TOP GAMES 🔥</h2>
+    <div class="games-grid">
+        <div class="game-card" onclick="playGame('Teen Patti')">
+            <i class="fas fa-dice-d6"></i>
+            <h3>Teen Patti Live</h3>
+            <p>Classic Indian poker with real dealers</p>
+        </div>
+        <div class="game-card" onclick="playGame('Andar Bahar')">
+            <i class="fas fa-robot"></i>
+            <h3>Andar Bahar</h3>
+            <p>Fastest card game, unlimited fun</p>
+        </div>
+        <div class="game-card" onclick="playGame('Dragon Tiger')">
+            <i class="fas fa-dragon"></i>
+            <h3>Dragon Tiger</h3>
+            <p>Simple & thrilling 50/50 game</p>
+        </div>
+        <div class="game-card" onclick="playGame('Cricket Slots')">
+            <i class="fas fa-baseball-ball"></i>
+            <h3>Cricket Slots</h3>
+            <p>Hit sixes & win jackpots</p>
+        </div>
+        <div class="game-card" onclick="playGame('Lightning Roulette')">
+            <i class="fas fa-bolt"></i>
+            <h3>Lightning Roulette</h3>
+            <p>Live dealer with multipliers</p>
+        </div>
+        <div class="game-card" onclick="playGame('Mega Wheel')">
+            <i class="fas fa-chart-line"></i>
+            <h3>Mega Wheel</h3>
+            <p>Spin to win big instantly</p>
+        </div>
+    </div>
+</section>
+
+<section id="wallet" class="section">
+    <h2 class="section-title">💰 MY WALLET 💰</h2>
+    <div class="wallet-card">
+        <i class="fas fa-coins" style="font-size: 3rem; color: #ffaa33;"></i>
+        <div class="balance" id="userBalance">₹ 0</div>
+        <div>
+            <button class="btn-wallet" onclick="requestDeposit()"><i class="fas fa-download"></i> Deposit</button>
+            <button class="btn-wallet btn-withdraw" onclick="requestWithdraw()"><i class="fas fa-upload"></i> Withdraw</button>
+        </div>
+        <div class="transaction-list" id="userTransactions">
+            <div style="text-align: center; color: #aaa;">Login to view transactions</div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 FUN99 — Licensed Gaming Platform. 18+ Only. Play Responsibly.</p>
+</footer>
+
+<!-- Auth Modal -->
+<div id="authModal" class="modal">
+    <div class="modal-content">
+        <h2 style="text-align: center; margin-bottom: 1rem;">Fun99 Account</h2>
+        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+            <button onclick="showSignup()" id="signupBtnTab" style="flex: 1; padding: 0.5rem; background: #ff3366; border: none; border-radius: 10px; color: white;">Sign Up</button>
+            <button onclick="showLogin()" id="loginBtnTab" style="flex: 1; padding: 0.5rem; background: #2a2a35; border: none; border-radius: 10px; color: white;">Login</button>
+        </div>
+        
+        <!-- Signup Form -->
+        <div id="signupForm">
+            <input type="text" id="signupName" placeholder="Full Name">
+            <input type="text" id="signupUserId" placeholder="User ID (unique)">
+            <input type="password" id="signupPassword" placeholder="Password">
+            <input type="email" id="signupEmail" placeholder="Email (optional)">
+            <button class="btn-primary" onclick="signup()" style="width: 100%; margin-top: 1rem;">Create Account</button>
+        </div>
+        
+        <!-- Login Form -->
+        <div id="loginForm" style="display: none;">
+            <input type="text" id="loginUserId" placeholder="User ID">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button class="btn-primary" onclick="login()" style="width: 100%; margin-top: 1rem;">Login</button>
+        </div>
+        
+        <button onclick="closeAuthModal()" style="margin-top: 1rem; width: 100%; background: #2a2a35; border: none; padding: 0.5rem; border-radius: 10px; color: white;">Close</button>
+    </div>
+</div>
+
+<div id="notification" class="notification">
+    <i class="fas fa-bell"></i> <span id="notifMsg"></span>
+</div>
+
+<script>
+    let currentUser = null;
+
+    // Load user data from localStorage (shared with Master Panel)
+    function loadUsers() {
+        const users = localStorage.getItem("fun99_master_users_v2");
+        if(users) {
+            return JSON.parse(users);
+        }
+        return {};
+    }
+
+    function saveUsers(users) {
+        localStorage.setItem("fun99_master_users_v2", JSON.stringify(users));
+    }
+
+    function loadTransactions() {
+        const tx = localStorage.getItem("fun99_master_tx_v2");
+        if(tx) {
+            return JSON.parse(tx);
+        }
+        return [];
+    }
+
+    function saveTransactions(tx) {
+        localStorage.setItem("fun99_master_tx_v2", JSON.stringify(tx));
+    }
+
+    // Update UI for logged in user
+    function updateUserUI() {
+        if(currentUser) {
+            const users = loadUsers();
+            const userData = users[currentUser.userId];
+            if(userData) {
+                document.getElementById("userBalance").innerHTML = `₹ ${(userData.balance || 0).toLocaleString()}`;
+                document.getElementById("userArea").innerHTML = `
+                    <div class="user-greeting"><i class="fas fa-user"></i> ${userData.name}</div>
+                    <button class="btn-outline" onclick="logout()">Logout</button>
+                `;
+                
+                // Load user transactions
+                const allTx = loadTransactions();
+                const userTx = allTx.filter(tx => tx.userId === currentUser.userId).reverse().slice(0, 10);
+                const txHtml = userTx.map(tx => `
+                    <div class="tx-item">
+                        <strong>${tx.type.toUpperCase()}</strong> ₹${tx.amount.toLocaleString()}
+                        <span class="status-${tx.status}">${tx.status}</span>
+                        <small style="display: block; color: #aaa;">${new Date(tx.date).toLocaleString()}</small>
+                        ${tx.remarks ? `<small>📝 ${tx.remarks}</small>` : ''}
+                    </div>
+                `).join('');
+                
+                document.getElementById("userTransactions").innerHTML = txHtml || "<div style='text-align: center;'>No transactions yet</div>";
+            }
+        } else {
+            document.getElementById("userBalance").innerHTML = "₹ 0";
+            document.getElementById("userArea").innerHTML = `<button class="btn-login" onclick="openAuthModal()"><i class="fas fa-user-plus"></i> Join / Login</button>`;
+            document.getElementById("userTransactions").innerHTML = "<div style='text-align: center; color: #aaa;'>Login to view transactions</div>";
+        }
+    }
+
+    // Signup Function
+    function signup() {
+        const name = document.getElementById("signupName").value.trim();
+        const userId = document.getElementById("signupUserId").value.trim();
+        const password = document.getElementById("signupPassword").value;
+        const email = document.getElementById("signupEmail").value.trim();
+        
+        if(!name || !userId || !password) {
+            showNotification("Please fill all required fields!");
+            return;
+        }
+        
+        const users = loadUsers();
+        
+        if(users[userId]) {
+            showNotification("User ID already exists! Please choose another.");
+            return;
+        }
+        
+        // Create new user
+        users[userId] = {
+            name: name,
+            password: password,
+            balance: 0,
+            email: email || "",
+            created: new Date().toISOString()
+        };
+        
+        saveUsers(users);
+        showNotification(`✅ Account created successfully! Welcome ${name}!`);
+        
+        // Auto login after signup
+        currentUser = { userId: userId, name: name };
+        updateUserUI();
+        closeAuthModal();
+        
+        // Clear form
+        document.getElementById("signupName").value = "";
+        document.getElementById("signupUserId").value = "";
+        document.getElementById("signupPassword").value = "";
+        document.getElementById("signupEmail").value = "";
+    }
+    
+    // Login Function
+    function login() {
+        const userId = document.getElementById("loginUserId").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        
+        const users = loadUsers();
+        const user = users[userId];
+        
+        if(user && user.password === password) {
+            currentUser = { userId: userId, name: user.name };
+            updateUserUI();
+            closeAuthModal();
+            showNotification(`🎉 Welcome back, ${user.name}!`);
+            
+            // Clear login form
+            document.getElementById("loginUserId").value = "";
+            document.getElementById("loginPassword").value = "";
+        } else {
+            showNotification("Invalid User ID or Password!");
+        }
+    }
+    
+    function logout() {
+        currentUser = null;
+        updateUserUI();
+        showNotification("Logged out successfully!");
+    }
+    
+    // Request Deposit
+    function requestDeposit() {
+        if(!currentUser) {
+            showNotification("Please login first!");
+            openAuthModal();
+            return;
+        }
+        
+        const amount = prompt("Enter deposit amount (₹):", "1000");
+        if(!amount || isNaN(amount) || amount <= 0) return;
+        
+        const users = loadUsers();
+        const user = users[currentUser.userId];
+        
+        if(!user) {
+            showNotification("User not found!");
+            return;
+        }
+        
+        // Create transaction request
+        const transactions = loadTransactions();
+        const newTx = {
+            id: Date.now(),
+            userId: currentUser.userId,
+            type: "deposit",
+            amount: parseFloat(amount),
+            status: "pending",
+            date: new Date().toISOString(),
+            remarks: `Deposit request by ${currentUser.name}`
+        };
+        
+        transactions.push(newTx);
+        saveTransactions(transactions);
+        
+        showNotification(`💰 Deposit request of ₹${amount} sent to admin for approval!`);
+        updateUserUI();
+    }
+    
+    // Request Withdrawal
+    function requestWithdraw() {
+        if(!currentUser) {
+            showNotification("Please login first!");
+            openAuthModal();
+            return;
+        }
+        
+        const users = loadUsers();
+        const user = users[currentUser.userId];
+        
+        if(!user) {
+            showNotification("User not found!");
+            return;
+        }
+        
+        const amount = prompt(`Enter withdrawal amount (₹):\nCurrent Balance: ₹${user.balance}`, "500");
+        if(!amount || isNaN(amount) || amount <= 0) return;
+        
+        if(amount > user.balance) {
+            showNotification("Insufficient balance!");
+            return;
+        }
+        
+        // Create withdrawal request
+        const transactions = loadTransactions();
+        const newTx = {
+            id: Date.now(),
+            userId: currentUser.userId,
+            type: "withdraw",
+            amount: parseFloat(amount),
+            status: "pending",
+            date: new Date().toISOString(),
+            remarks: `Withdrawal request by ${currentUser.name}`
+        };
+        
+        transactions.push(newTx);
+        saveTransactions(transactions);
+        
+        showNotification(`💸 Withdrawal request of ₹${amount} sent to admin for approval!`);
+        updateUserUI();
+    }
+    
+    // Claim Welcome Bonus
+    function claimBonus() {
+        if(!currentUser) {
+            showNotification("Please login to claim bonus!");
+            openAuthModal();
+            return;
+        }
+        
+        const users = loadUsers();
+        const user = users[currentUser.userId];
+        const transactions = loadTransactions();
+        
+        // Check if already claimed bonus
+        const bonusClaimed = transactions.some(tx => 
+            tx.userId === currentUser.userId && 
+            tx.type === "bonus" && 
+            tx.status === "approved"
+        );
+        
+        if(bonusClaimed) {
+            showNotification("You've already claimed your welcome bonus!");
+            return;
+        }
+        
+        // Add bonus transaction
+        const newTx = {
+            id: Date.now(),
+            userId: currentUser.userId,
+            type: "bonus",
+            amount: 50000,
+            status: "approved",
+            date: new Date().toISOString(),
+            remarks: "Welcome Bonus ₹50,000"
+        };
+        
+        // Add balance to user
+        user.balance = (user.balance || 0) + 50000;
+        transactions.push(newTx);
+        saveUsers(users);
+        saveTransactions(transactions);
+        
+        showNotification("🎉 Congratulations! ₹50,000 Welcome Bonus credited!");
+        updateUserUI();
+    }
+    
+    function playGame(gameName) {
+        if(!currentUser) {
+            showNotification("Please login to play games!");
+            openAuthModal();
+            return;
+        }
+        
+        const users = loadUsers();
+        const user = users[currentUser.userId];
+        
+        if(user.balance < 100) {
+            showNotification("Insufficient balance! Please deposit at least ₹100 to play.");
+            return;
+        }
+        
+        showNotification(`🎮 Launching ${gameName}... Good luck!`);
+    }
+    
+    // Modal Functions
+    function openAuthModal() {
+        document.getElementById("authModal").classList.add("active");
+    }
+    
+    function closeAuthModal() {
+        document.getElementById("authModal").classList.remove("active");
+    }
+    
+    function showSignup() {
+        document.getElementById("signupForm").style.display = "block";
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("signupBtnTab").style.background = "#ff3366";
+        document.getElementById("loginBtnTab").style.background = "#2a2a35";
+    }
+    
+    function showLogin() {
+        document.getElementById("signupForm").style.display = "none";
+        document.getElementById("loginForm").style.display = "block";
+        document.getElementById("signupBtnTab").style.background = "#2a2a35";
+        document.getElementById("loginBtnTab").style.background = "#ff3366";
+    }
+    
+    function scrollToSection(sectionId) {
+        document.getElementById(sectionId).scrollIntoView({ behavior: "smooth" });
+    }
+    
+    function showNotification(msg) {
+        const notif = document.getElementById("notification");
+        document.getElementById("notifMsg").innerText = msg;
+        notif.classList.add("show");
+        setTimeout(() => notif.classList.remove("show"), 3000);
+    }
+    
+    // Auto refresh every 3 seconds to check for balance updates from master panel
+    setInterval(() => {
+        if(currentUser) {
+            updateUserUI();
+        }
+    }, 3000);
+    
+    // Make functions global
+    window.openAuthModal = openAuthModal;
+    window.closeAuthModal = closeAuthModal;
+    window.signup = signup;
+    window.login = login;
+    window.logout = logout;
+    window.showSignup = showSignup;
+    window.showLogin = showLogin;
+    window.requestDeposit = requestDeposit;
+    window.requestWithdraw = requestWithdraw;
+    window.claimBonus = claimBonus;
+    window.playGame = playGame;
+    window.scrollToSection = scrollToSection;
+</script>
+
+</body>
+</html>

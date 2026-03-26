@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun99 Master Control Panel - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #0f0f1a 100%);
+            color: #ffffff;
+        }
+
+        /* Login Panel */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a0a0f, #0f0f1a);
+        }
+
+        .login-box {
+            background: rgba(17, 17, 23, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 3rem;
+            width: 400px;
+            text-align: center;
+            border: 1px solid rgba(243, 156, 18, 0.3);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .login-box i {
+            font-size: 4rem;
+            color: #f39c12;
+            margin-bottom: 1rem;
+        }
+
+        .login-box h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #f39c12;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 1rem;
+            margin: 1rem 0;
+            background: #1e1e2a;
+            border: 1px solid #f39c12;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a2e, #0f0f1a);
+            border-bottom: 3px solid #f39c12;
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: #f39c12;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1e1e2e, #13131f);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border-left: 4px solid #f39c12;
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            color: #f39c12;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            padding: 0 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #2a2a35;
+        }
+
+        .tab {
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            color: #aaa;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .tab.active {
+            color: #f39c12;
+            border-bottom: 2px solid #f39c12;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .table-wrapper {
+            background: #111117;
+            border-radius: 20px;
+            overflow-x: auto;
+            padding: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #2a2a35;
+        }
+
+        th {
+            background: #1a1a2a;
+            color: #f39c12;
+        }
+
+        .status-pending {
+            background: #f39c12;
+            color: #0a0a0f;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .status-approved {
+            background: #2ecc71;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .status-rejected {
+            background: #e74c3c;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .btn-approve {
+            background: #2ecc71;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            margin: 0 0.2rem;
+        }
+
+        .btn-reject {
+            background: #e74c3c;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            margin: 0 0.2rem;
+        }
+
+        .btn-add {
+            background: #3498db;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            background: #1e1e2a;
+            border: 1px solid #2a2a35;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .modal-content {
+            background: #111117;
+            border-radius: 20px;
+            padding: 2rem;
+            width: 400px;
+            border: 1px solid #f39c12;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1f1f2e;
+            padding: 1rem 1.8rem;
+            border-radius: 60px;
+            border-left: 5px solid #f39c12;
+            z-index: 1100;
+            transform: translateX(400px);
+            transition: 0.3s;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Login Panel -->
+<div id="loginPanel" class="login-container">
+    <div class="login-box">
+        <i class="fas fa-crown"></i>
+        <h2>Fun99 Master Panel</h2>
+        <p style="margin-bottom: 1rem;">Admin Control System</p>
+        <input type="password" id="masterPassword" placeholder="Enter Master Password">
+        <button class="login-btn" onclick="adminLogin()">Access Dashboard</button>
+        <p style="margin-top: 1rem; font-size: 0.8rem; color: #aaa;">Default Password: <strong style="color:#f39c12;">admin123</strong></p>
+    </div>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard" class="dashboard">
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1><i class="fas fa-chalkboard-user"></i> FUN99 MASTER CONTROL</h1>
+            </div>
+            <button class="logout-btn" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </div>
+
+    <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <div>Total Users</div>
+            <div class="stat-number" id="totalUsers">0</div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-clock"></i>
+            <div>Pending Requests</div>
+            <div class="stat-number" id="pendingCount">0</div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-check-circle"></i>
+            <div>Approved Transactions</div>
+            <div class="stat-number" id="approvedCount">0</div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-coins"></i>
+            <div>Total Volume (₹)</div>
+            <div class="stat-number" id="totalVolume">0</div>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('pending')">⏳ Pending Requests</button>
+        <button class="tab" onclick="switchTab('transactions')">📜 All Transactions</button>
+        <button class="tab" onclick="switchTab('users')">👥 Manage Users</button>
+        <button class="tab" onclick="switchTab('adduser')">➕ Add User</button>
+        <button class="tab" onclick="switchTab('manual')">💰 Manual Transaction</button>
+    </div>
+
+    <!-- Pending Requests Tab -->
+    <div id="pendingTab" class="tab-content active">
+        <div class="table-wrapper">
+            <h3 style="margin-bottom: 1rem;">Pending Deposit & Withdrawal Requests</h3>
+            <div id="pendingList"></div>
+        </div>
+    </div>
+
+    <!-- All Transactions Tab -->
+    <div id="transactionsTab" class="tab-content">
+        <div class="table-wrapper">
+            <h3 style="margin-bottom: 1rem;">Complete Transaction History</h3>
+            <div id="transactionsList"></div>
+        </div>
+    </div>
+
+    <!-- Users Tab -->
+    <div id="usersTab" class="tab-content">
+        <div class="table-wrapper">
+            <h3 style="margin-bottom: 1rem;">All Registered Users</h3>
+            <div id="usersList"></div>
+        </div>
+    </div>
+
+    <!-- Add User Tab -->
+    <div id="adduserTab" class="tab-content">
+        <div class="table-wrapper" style="max-width: 500px; margin: 0 auto;">
+            <h3 style="margin-bottom: 1rem;">Create New User Account</h3>
+            <div class="form-group">
+                <label>User ID</label>
+                <input type="text" id="newUserId" placeholder="Enter unique User ID">
+            </div>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="newUserName" placeholder="Enter full name">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="newUserPass" placeholder="Enter password">
+            </div>
+            <div class="form-group">
+                <label>Email (Optional)</label>
+                <input type="email" id="newUserEmail" placeholder="Enter email">
+            </div>
+            <div class="form-group">
+                <label>Initial Balance (₹)</label>
+                <input type="number" id="newUserBalance" placeholder="0" value="0">
+            </div>
+            <button class="btn-add" onclick="addNewUser()" style="width: 100%;">Create Account</button>
+        </div>
+    </div>
+
+    <!-- Manual Transaction Tab -->
+    <div id="manualTab" class="tab-content">
+        <div class="table-wrapper" style="max-width: 500px; margin: 0 auto;">
+            <h3 style="margin-bottom: 1rem;">Manual Transaction (Admin Only)</h3>
+            <div class="form-group">
+                <label>Select User</label>
+                <select id="manualUserId"></select>
+            </div>
+            <div class="form-group">
+                <label>Transaction Type</label>
+                <select id="manualType">
+                    <option value="deposit">Deposit (Credit)</option>
+                    <option value="withdraw">Withdraw (Debit)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Amount (₹)</label>
+                <input type="number" id="manualAmount" placeholder="Enter amount">
+            </div>
+            <div class="form-group">
+                <label>Remarks</label>
+                <input type="text" id="manualRemarks" placeholder="Optional remarks">
+            </div>
+            <button class="btn-add" onclick="processManualTransaction()" style="width: 100%;">Process Transaction</button>
+        </div>
+    </div>
+</div>
+
+<div id="notification" class="notification">
+    <i class="fas fa-bell"></i> <span id="notifMsg"></span>
+</div>
+
+<script>
+    // Master Database (Separate from User System)
+    let masterDB = {
+        users: {},
+        transactions: []
+    };
+
+    let nextTxId = 1000;
+
+    // Load data from localStorage
+    function loadData() {
+        const savedUsers = localStorage.getItem("fun99_master_users_v2");
+        const savedTx = localStorage.getItem("fun99_master_tx_v2");
+        
+        if(savedUsers) {
+            masterDB.users = JSON.parse(savedUsers);
+        } else {
+            // Demo users
+            masterDB.users = {
+                "raj99": { name: "Raj Singh", password: "raj123", balance: 12500, email: "raj@fun99.com", created: new Date().toISOString() },
+                "neha22": { name: "Neha Kapoor", password: "neha123", balance: 8700, email: "neha@fun99.com", created: new Date().toISOString() },
+                "rahul23": { name: "Rahul Sharma", password: "rahul123", balance: 23400, email: "rahul@fun99.com", created: new Date().toISOString() }
+            };
+        }
+        
+        if(savedTx) {
+            masterDB.transactions = JSON.parse(savedTx);
+            nextTxId = Math.max(...masterDB.transactions.map(t => t.id), 999) + 1;
+        } else {
+            masterDB.transactions = [
+                { id: 1001, userId: "raj99", type: "deposit", amount: 5000, status: "approved", date: "2024-03-15T10:30:00", remarks: "Initial deposit" },
+                { id: 1002, userId: "neha22", type: "withdraw", amount: 2000, status: "approved", date: "2024-03-16T14:20:00", remarks: "" },
+                { id: 1003, userId: "rahul23", type: "deposit", amount: 10000, status: "pending", date: new Date().toISOString(), remarks: "" }
+            ];
+        }
+        
+        saveData();
+    }
+
+    function saveData() {
+        localStorage.setItem("fun99_master_users_v2", JSON.stringify(masterDB.users));
+        localStorage.setItem("fun99_master_tx_v2", JSON.stringify(masterDB.transactions));
+    }
+
+    // Admin Login
+    function adminLogin() {
+        const pwd = document.getElementById("masterPassword").value;
+        if(pwd === "admin123") {
+            document.getElementById("loginPanel").style.display = "none";
+            document.getElementById("dashboard").style.display = "block";
+            loadData();
+            refreshDashboard();
+            showNotification("✅ Welcome to Fun99 Master Control Panel");
+        } else {
+            showNotification("❌ Invalid Master Password!");
+        }
+    }
+
+    function adminLogout() {
+        document.getElementById("loginPanel").style.display = "flex";
+        document.getElementById("dashboard").style.display = "none";
+        document.getElementById("masterPassword").value = "";
+        showNotification("Logged out from Master Panel");
+    }
+
+    // Refresh all dashboard data
+    function refreshDashboard() {
+        updateStats();
+        renderPendingRequests();
+        renderTransactions();
+        renderUsers();
+        populateUserSelect();
+    }
+
+    function updateStats() {
+        const totalUsers = Object.keys(masterDB.users).length;
+        const pending = masterDB.transactions.filter(t => t.status === "pending").length;
+        const approved = masterDB.transactions.filter(t => t.status === "approved").length;
+        const totalVolume = masterDB.transactions
+            .filter(t => t.status === "approved" && t.type === "deposit")
+            .reduce((sum, t) => sum + t.amount, 0);
+        
+        document.getElementById("totalUsers").innerText = totalUsers;
+        document.getElementById("pendingCount").innerText = pending;
+        document.getElementById("approvedCount").innerText = approved;
+        document.getElementById("totalVolume").innerText = totalVolume.toLocaleString();
+    }
+
+    function renderPendingRequests() {
+        const pending = masterDB.transactions.filter(t => t.status === "pending");
+        const container = document.getElementById("pendingList");
+        
+        if(pending.length === 0) {
+            container.innerHTML = '<div style="text-align: center; padding: 2rem;">✨ No pending requests</div>';
+            return;
+        }
+        
+        let html = '<table><thead><tr><th>ID</th><th>User</th><th>Type</th><th>Amount</th><th>Date</th><th>Actions</th></tr></thead><tbody>';
+        pending.forEach(tx => {
+            const user = masterDB.users[tx.userId];
+            html += `<tr>
+                <td>#${tx.id}</td>
+                <td><strong>${tx.userId}</strong><br><small>${user?.name || 'Unknown'}</small></td>
+                <td><span class="status-pending">${tx.type.toUpperCase()}</span></td>
+                <td>₹${tx.amount.toLocaleString()}</td>
+                <td>${new Date(tx.date).toLocaleString()}</td>
+                <td>
+                    <button class="btn-approve" onclick="approveTransaction(${tx.id})">Approve</button>
+                    <button class="btn-reject" onclick="rejectTransaction(${tx.id})">Reject</button>
+                </td>
+            </tr>`;
+        });
+        html += '</tbody></table>';
+        container.innerHTML = html;
+    }
+
+    function renderTransactions() {
+        const sorted = [...masterDB.transactions].reverse();
+        const container = document.getElementById("transactionsList");
+        
+        let html = '<table><thead><tr><th>ID</th><th>User</th><th>Type</th><th>Amount</th><th>Status</th><th>Date</th><th>Remarks</th></tr></thead><tbody>';
+        sorted.forEach(tx => {
+            const user = masterDB.users[tx.userId];
+            html += `<tr>
+                <td>#${tx.id}</td>
+                <td><strong>${tx.userId}</strong><br><small>${user?.name || 'Deleted User'}</small></td>
+                <td>${tx.type.toUpperCase()}</td>
+                <td>₹${tx.amount.toLocaleString()}</td>
+                <td><span class="status-${tx.status}">${tx.status.toUpperCase()}</span></td>
+                <td>${new Date(tx.date).toLocaleString()}</td>
+                <td>${tx.remarks || '-'}</td>
+            </tr>`;
+        });
+        html += '</tbody></table>';
+        container.innerHTML = html;
+    }
+
+    function renderUsers() {
+        const users = Object.entries(masterDB.users);
+        const container = document.getElementById("usersList");
+        
+        let html = '<table><thead><tr><th>User ID</th><th>Name</th><th>Balance</th><th>Email</th><th>Created</th><th>Actions</th></tr></thead><tbody>';
+        users.forEach(([uid, user]) => {
+            html += `<tr>
+                <td><strong>${uid}</strong></td>
+                <td>${user.name}</td>
+                <td style="color: #f39c12; font-weight: bold;">₹${(user.balance || 0).toLocaleString()}</td>
+                <td>${user.email || '-'}</td>
+                <td>${new Date(user.created).toLocaleDateString()}</td>
+                <td>
+                    <button class="btn-approve" onclick="adjustBalance('${uid}')">Adjust Balance</button>
+                    <button class="btn-reject" onclick="deleteUser('${uid}')">Delete</button>
+                </td>
+            </tr>`;
+        });
+        html += '</tbody></table>';
+        container.innerHTML = html;
+    }
+
+    function populateUserSelect() {
+        const select = document.getElementById("manualUserId");
+        select.innerHTML = '<option value="">Select User</option>' + 
+            Object.entries(masterDB.users).map(([uid, user]) => 
+                `<option value="${uid}">${uid} - ${user.name} (₹${user.balance})</option>`
+            ).join('');
+    }
+
+    // Approve Transaction
+    function approveTransaction(txId) {
+        const tx = masterDB.transactions.find(t => t.id == txId);
+        if(!tx || tx.status !== "pending") return;
+        
+        const user = masterDB.users[tx.userId];
+        if(!user) {
+            showNotification("User not found!");
+            return;
+        }
+        
+        if(tx.type === "deposit") {
+            user.balance = (user.balance || 0) + tx.amount;
+            tx.status = "approved";
+            tx.remarks = "Approved by Master Admin";
+            showNotification(`✅ Deposit of ₹${tx.amount} approved for ${tx.userId}`);
+        } else if(tx.type === "withdraw") {
+            if(user.balance >= tx.amount) {
+                user.balance -= tx.amount;
+                tx.status = "approved";
+                tx.remarks = "Withdrawal approved by Master";
+                showNotification(`✅ Withdrawal of ₹${tx.amount} approved for ${tx.userId}`);
+            } else {
+                tx.status = "rejected";
+                tx.remarks = "Insufficient balance";
+                showNotification(`❌ Withdrawal rejected: Insufficient balance`);
+            }
+        }
+        
+        saveData();
+        refreshDashboard();
+    }
+
+    function rejectTransaction(txId) {
+        const tx = masterDB.transactions.find(t => t.id == txId);
+        if(tx && tx.status === "pending") {
+            tx.status = "rejected";
+            tx.remarks = "Rejected by Master Admin";
+            saveData();
+            refreshDashboard();
+            showNotification(`❌ Transaction #${txId} rejected`);
+        }
+    }
+
+    function adjustBalance(userId) {
+        const user = masterDB.users[userId];
+        const newBalance = prompt(`Adjust balance for ${userId}\nCurrent: ₹${user.balance}\nEnter new balance:`, user.balance);
+        if(newBalance !== null && !isNaN(newBalance)) {
+            user.balance = parseFloat(newBalance);
+            saveData();
+            refreshDashboard();
+            showNotification(`💰 Balance updated for ${userId}: ₹${user.balance}`);
+        }
+    }
+
+    function deleteUser(userId) {
+        if(confirm(`Are you sure you want to delete user "${userId}"? This will also remove their transactions.`)) {
+            delete masterDB.users[userId];
+            masterDB.transactions = masterDB.transactions.filter(t => t.userId !== userId);
+            saveData();
+            refreshDashboard();
+            showNotification(`🗑️ User "${userId}" deleted successfully`);
+        }
+    }
+
+    function addNewUser() {
+        const userId = document.getElementById("newUserId").value.trim();
+        const name = document.getElementById("newUserName").value.trim();
+        const password = document.getElementById("newUserPass").value;
+        const email = document.getElementById("newUserEmail").value.trim();
+        const balance = parseFloat(document.getElementById("newUserBalance").value) || 0;
+        
+        if(!userId || !name || !password) {
+            showNotification("Please fill all required fields!");
+            return;
+        }
+        
+        if(masterDB.users[userId]) {
+            showNotification("User ID already exists!");
+            return;
+        }
+        
+        masterDB.users[userId] = {
+            name: name,
+            password: password,
+            balance: balance,
+            email: email || "",
+            created: new Date().toISOString()
+        };
+        
+        saveData();
+        refreshDashboard();
+        showNotification(`✅ User "${userId}" created successfully with ₹${balance} balance`);
+        
+        // Clear form
+        document.getElementById("newUserId").value = "";
+        document.getElementById("newUserName").value = "";
+        document.getElementById("newUserPass").value = "";
+        document.getElementById("newUserEmail").value = "";
+        document.getElementById("newUserBalance").value = "0";
+        
+        switchTab('users');
+    }
+
+    function processManualTransaction() {
+        const userId = document.getElementById("manualUserId").value;
+        const type = document.getElementById("manualType").value;
+        const amount = parseFloat(document.getElementById("manualAmount").value);
+        const remarks = document.getElementById("manualRemarks").value;
+        
+        if(!userId) {
+            showNotification("Please select a user");
+            return;
+        }
+        if(!amount || amount <= 0) {
+            showNotification("Please enter a valid amount");
+            return;
+        }
+        
+        const user = masterDB.users[userId];
+        
+        if(type === "withdraw" && user.balance < amount) {
+            showNotification("❌ Insufficient balance!");
+            return;
+        }
+        
+        // Process transaction
+        if(type === "deposit") {
+            user.balance += amount;
+        } else {
+            user.balance -= amount;
+        }
+        
+        const newTx = {
+            id: nextTxId++,
+            userId: userId,
+            type: type,
+            amount: amount,
+            status: "approved",
+            date: new Date().toISOString(),
+            remarks: `Manual by Admin: ${remarks || 'No remarks'}`
+        };
+        
+        masterDB.transactions.push(newTx);
+        saveData();
+        refreshDashboard();
+        showNotification(`✅ Manual ${type} of ₹${amount} processed for ${userId}`);
+        
+        document.getElementById("manualAmount").value = "";
+        document.getElementById("manualRemarks").value = "";
+    }
+
+    function switchTab(tabName) {
+        // Update tab buttons
+        document.querySelectorAll('.tab').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        // Hide all tabs
+        document.querySelectorAll('.tab-content').forEach(content => {
+            content.classList.remove('active');
+        });
+        
+        // Show selected tab
+        if(tabName === 'pending') document.getElementById('pendingTab').classList.add('active');
+        else if(tabName === 'transactions') document.getElementById('transactionsTab').classList.add('active');
+        else if(tabName === 'users') document.getElementById('usersTab').classList.add('active');
+        else if(tabName === 'adduser') document.getElementById('adduserTab').classList.add('active');
+        else if(tabName === 'manual') document.getElementById('manualTab').classList.add('active');
+    }
+
+    function showNotification(msg) {
+        const notif = document.getElementById("notification");
+        document.getElementById("notifMsg").innerText = msg;
+        notif.classList.add("show");
+        setTimeout(() => notif.classList.remove("show"), 3000);
+    }
+
+    // Auto refresh every 3 seconds
+    setInterval(() => {
+        if(document.getElementById("dashboard").style.display === "block") {
+            loadData();
+            refreshDashboard();
+        }
+    }, 3000);
+
+    // Make functions globally available
+    window.adminLogin = adminLogin;
+    window.adminLogout = adminLogout;
+    window.approveTransaction = approveTransaction;
+    window.rejectTransaction = rejectTransaction;
+    window.adjustBalance = adjustBalance;
+    window.deleteUser = deleteUser;
+    window.addNewUser = addNewUser;
+    window.processManualTransaction = processManualTransaction;
+    window.switchTab = switchTab;
+    
+    // Initial load
+    loadData();
+</script>
+
+</body>
+</html>
